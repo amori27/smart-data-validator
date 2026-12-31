@@ -1,19 +1,19 @@
-import re
 from dataclasses import dataclass, field
-from typing import Any, Callable, Optional
+from typing import Any
+
 import pandas as pd
 
 
 @dataclass
 class ColumnSchema:
     name: str
-    type: Optional[str] = None
-    min_value: Optional[float] = None
-    max_value: Optional[float] = None
-    regex: Optional[str] = None
+    type: str | None = None
+    min_value: float | None = None
+    max_value: float | None = None
+    regex: str | None = None
     unique: bool = False
     nullable: bool = True
-    choices: Optional[list] = None
+    choices: list | None = None
 
 
 @dataclass

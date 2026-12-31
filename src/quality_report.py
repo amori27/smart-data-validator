@@ -1,5 +1,5 @@
+
 import pandas as pd
-from typing import Optional
 
 
 class QualityReport:
@@ -73,12 +73,12 @@ class QualityReport:
 
     def print_summary(self) -> None:
         overview = self.overview()
-        print(f"=== Data Quality Report ===")
+        print("=== Data Quality Report ===")
         print(f"Rows: {overview['rows']}, Columns: {overview['columns']}")
         print(f"Memory: {overview['memory_mb']} MB")
         missing = self.missing_values()
         if missing:
-            print(f"\nMissing Values:")
+            print("\nMissing Values:")
             for col, info in missing.items():
                 print(f"  {col}: {info['count']} ({info['pct']}%)")
         else:
